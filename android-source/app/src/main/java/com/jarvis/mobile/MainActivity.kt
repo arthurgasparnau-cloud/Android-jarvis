@@ -236,6 +236,13 @@ class MainActivity : Activity() {
             setOnClickListener { launchCameraCapture() }
         }
         hero.addView(cameraButton, LinearLayout.LayoutParams(-1, dp(40)).apply { topMargin = dp(7) })
+        val viewerButton = makeButton("▣   LABORATÓRIO HOLOGRÁFICO", false).apply {
+            contentDescription = "Visualizar a tela do PC em tempo real"
+            setOnClickListener {
+                startActivity(Intent(this@MainActivity, ViewerActivity::class.java))
+            }
+        }
+        hero.addView(viewerButton, LinearLayout.LayoutParams(-1, dp(40)).apply { topMargin = dp(7) })
         root.addView(hero, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
 
         val chatHeading = LinearLayout(this).apply {
