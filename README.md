@@ -19,6 +19,11 @@ Android companion app for the J.A.R.V.I.S. system.
 - Build locally: open `android-source/` in Android Studio or run `gradlew.bat assembleDebug` on Windows.
 - Cloud build: GitHub Actions workflow **Android APK** builds the debug APK and publishes it as a downloadable artifact.
 
+## 0.3.6
+
+- Connected the existing Remote Viewer page to the Android app through a dedicated Laboratório Holográfico screen.
+- Added a native entry point without changing chat, camera analysis, or voice-service behavior.
+
 ## 0.3.5
 
 - Increased the desktop-to-core vision request timeout to 6 minutes.
