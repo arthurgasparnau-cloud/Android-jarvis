@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import org.json.JSONObject
 import android.widget.FrameLayout
 
 class ViewerActivity : Activity() {
@@ -23,7 +24,18 @@ class ViewerActivity : Activity() {
             settings.domStorageEnabled = true
             settings.loadsImagesAutomatically = true
             settings.allowFileAccess = true
-            webViewClient = WebViewClient()
+            webViewClient = object : WebViewClient() {
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    val savedHost = getSharedPreferences("jarvis_mobile", MODE_PRIVATE)
+                        .getString("base_url", "https://arthur.tail25244c.ts.net")
+                        .orEmpty()
+                    val safeHost = JSONObject.quote(savedHost)
+                    view?.evaluateJavascript(
+                        "document.getElementById('host').value = $safeHost;",
+                        null
+                    )
+                }
+            }
             webChromeClient = WebChromeClient()
             loadUrl("file:///android_asset/index.html")
         }
