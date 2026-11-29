@@ -27,6 +27,10 @@
             android:exported="false"
             android:foregroundServiceType="microphone" />
         <activity
+            android:name=".ViewerActivity"
+            android:label="Laboratório Holográfico"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:label="J.A.R.V.I.S."
             android:exported="true"
