@@ -236,7 +236,7 @@ class MainActivity : Activity() {
             setOnClickListener { launchCameraCapture() }
         }
         hero.addView(cameraButton, LinearLayout.LayoutParams(-1, dp(40)).apply { topMargin = dp(7) })
-        val viewerButton = makeButton("▣   LABORATÓRIO HOLOGRÁFICO", false).apply {
+        val viewerButton = makeButton("▣   VISUALIZAR TELA DO PC", false).apply {
             contentDescription = "Visualizar a tela do PC em tempo real"
             setOnClickListener {
                 startActivity(Intent(this@MainActivity, ViewerActivity::class.java))
