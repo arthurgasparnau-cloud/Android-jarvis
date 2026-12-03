@@ -28,7 +28,7 @@
             android:foregroundServiceType="microphone" />
         <activity
             android:name=".ViewerActivity"
-            android:label="Laboratório Holográfico"
+            android:label="Visualizador remoto do PC"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
